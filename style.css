@@ -25,6 +25,8 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
 }
 
 body {
@@ -37,6 +39,7 @@ body {
     color: var(--text-color);
     line-height: 1.6;
     overflow-x: hidden;
+    width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6, .logo, .btn, .nav-link, .timeline-date {
@@ -160,8 +163,9 @@ section {
 .header {
     position: fixed;
     top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
     width: 90%;
     max-width: 950px;
     z-index: 1000;
@@ -1133,19 +1137,24 @@ section {
     .navbar {
         position: fixed;
         top: 80px;
-        left: -100%;
+        left: 0;
         width: 100%;
         height: calc(100vh - 80px);
         background: var(--nav-bg);
-        transition: all 0.5s ease;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
         display: flex;
         align-items: center;
         justify-content: center;
         backdrop-filter: blur(10px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
     }
     
     .navbar.active {
-        left: 0;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
     }
     
     .navbar ul {
@@ -1212,24 +1221,36 @@ section {
         font-size: 2.5rem;
     }
     .hero-showcase {
-        width: 280px;
-        height: 280px;
-    }
-    .hero-backdrop-circle {
-        width: 220px;
-        height: 220px;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
     }
     .hero-avatar {
+        position: relative;
+        top: auto;
+        left: auto;
         width: 200px;
         height: 200px;
-        bottom: 20px;
+        margin-bottom: 5px;
     }
     .hero-badge {
-        padding: 6px 12px;
-        min-width: 120px;
+        position: relative !important;
+        top: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100%;
+        max-width: 200px;
+        align-items: center;
+        text-align: center;
+        padding: 10px 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     }
     .hero-badge h4 {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
     .personal-info {
         grid-template-columns: 1fr;
